@@ -36,7 +36,7 @@ HINT: You can use % and // to get the first and last digit of a number.
 uid: cKjBvzzU
 name: Fizzbuzz Gui Grid
 """
-from guizero import App, Box, Text
+from guizero import App, Text
 
 app = App("Numbers Grid", layout="grid")
 
@@ -47,10 +47,10 @@ app = App("Numbers Grid", layout="grid")
 # If you are displaying a number, calculate the sum of the digits and determine the color=
 # Call Text(app, text='...', grid=[col, row], color=...) to display something.
 
-number = 12
+number = 1
 for row in range(10):
   for col in range(10):
-    color = "black"  # Default color for the emojis
+    color = "black"  # The classic color for the emojis
 
     if number % 15 ==0:
         display_text = "🐍"
@@ -61,21 +61,21 @@ for row in range(10):
     else:
         display_text = str(number)
 
-            # Calculate the sum of the digits using // and %
-    tens_digit = number // 10
-    ones_digit = number % 10
-    digit_sum = tens_digit + ones_digit
+        # Calculate the sum of the digits using // and %
+        tens_digit = number // 10
+        ones_digit = number % 10
+        digit_sum = tens_digit + ones_digit
 
-    # Determining the color based on if the sum is even or odd
-    if digit_sum % 2 == 0:
-        color = "blue"
-    else:
-        color = "red"
+        # Determining the color based on if the sum is even or odd
+        if digit_sum % 2 == 0:
+            color = "blue"
+        else:
+            color = "red"
     # Printing the item in the grid cell
     Text(app, text=display_text, grid=[col, row], color=color)
 
     # Incrementing the number for the next cell
-number += 1
+    number += 1
 
 app.display()
 
