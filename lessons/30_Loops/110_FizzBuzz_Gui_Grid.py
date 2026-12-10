@@ -53,7 +53,7 @@ for row in range(10):
     color = "black"  # The classic color for the emojis
 
     if number % 15 ==0:
-        display_text = "🐍"
+        display_text = ":)"
     elif number %5 ==0:
         display_text = "🦡"
     elif number % 3 ==0: 
