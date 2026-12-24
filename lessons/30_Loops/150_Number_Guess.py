@@ -42,18 +42,35 @@ def ask_integer(prompt):
         try:
             return int(input(prompt))
         except ValueError:
-            print("Please enter a valid number!")
+            print("Please enter a valid integer!")  
 
-# Pick the random number
+n = random.randint(1, 100)
+while n % 7 == 0:
+    n = random.randint(1, 100)
 
-# In your loop:
-
+while True:
     # Get the user's guess
+    guess = ask_integer("Guess an integer between 1 and 100: ") # Pick the random number
 
-    # If the user's guess is divisible by 7, tell the user to start over
+    if guess % 7 == 0:
+        print("that is a very bad number, starting over") # If the user's guess is divisible by 7, tell the user to start over
 
-    # If the user's guess is too high, tell the user
-
-    # If the user's guess is too low, tell the user
-    
-    # If the user's guess is correct, tell the user and break out of the loop
+        n = random.randint(1, 100)
+        while n % 7 == 0:
+            n = random.randint(1, 100)   
+    elif guess > n:
+        print("Your guess is too high.") # If the user's guess is too high, tell the user
+        
+    elif guess < n:
+        print("Your guess is too low.") # If the user's guess is too low, tell the user
+        
+    else:
+        print("Your guess is correct!") # If the user's guess is correct, tell the user and break out of the loop
+        break
+# Aishini: record was in ONE TRY and I guessed 40 and it was correct!!
+           # record was in ONE TRY and I guessed 50 and it was correct!!
+           # not a record but I was being funny and I decided to put the numbers in order starting at 1, and I did 1, and then 2, 
+           # -> and then it said it was correct! *lol 
+           # another case when this happened was when I was doing numbers 1-100 in order and at 23, it said too low,
+           # -> then I did 24 and it said my guess was correct!
+    # From what I remember, the answers have been (not in order); 40, 47, 45, 1, 36, 50, 2, 24, and any number from 1-100 (inclusive).
